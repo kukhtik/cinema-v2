@@ -1,0 +1,527 @@
+/* site-cinema-v1 — кинематографичная грамматика
+   Референс: «Дельфин — Весна», кавер v4 (замеры в video-grade/docs).
+   Приёмы, которые перенесены из видео-конвейера:
+     - многослойный параллакс (небо → облака → город → холмы → вода → мачты → столбы → деревья)
+     - аэроперспектива: дальние слои уже запечены в дымку (bake_haze)
+     - блум на диске солнца и окнах города
+     - плёночное зерно поверх всего кадра
+     - хроматическая аберрация по краям
+     - антиква курсивом для лида, моноширинный для чисел
+*/
+
+:root {
+  --ink: #e8eef7;
+  --ink-dim: #9fb0c8;
+  --ink-faint: #7c8aa3;
+  --warm: #ffd6a0;
+  --warm-deep: #c9825f;
+  --night: #070b16;
+  --night-2: #0d1426;
+  --line: rgba(159, 176, 200, 0.16);
+  --serif: "Georgia", "Times New Roman", serif;
+  --mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --measure: 62ch;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- кинематографичная оболочка ------------------------------------ */
+
+/* зерно: тайл 256px растянут на кадр, смешивание overlay — зерно поверх всего */
+.grain {
+  position: fixed;
+  inset: -64px;
+  pointer-events: none;
+  z-index: 90;
+  background-image: url("noise.webp");
+  background-repeat: repeat;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  animation: grain-shift 700ms steps(1) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-12px, 8px); }
+  50%  { transform: translate(9px, -11px); }
+  75%  { transform: translate(-7px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* виньетка + хроматическая аберрация по краям кадра */
+.lens {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 91;
+  background:
+    radial-gradient(118% 88% at 50% 40%, transparent 30%, rgba(3, 6, 14, 0.78) 100%),
+    linear-gradient(90deg, rgba(120, 60, 255, 0.07) 0%, transparent 7%),
+    linear-gradient(270deg, rgba(255, 70, 90, 0.07) 0%, transparent 7%);
+  mix-blend-mode: normal;
+}
+
+/* ---------- сцена: слои параллакса ---------------------------------------- */
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  /* no flat colour panel: the scene is painted by the sky/water plates, so a
+     solid background here would read as a blank sheet under the artwork */
+  background: transparent;
+}
+
+.scene__layer {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.scene__layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* световая грязь между планами: additive, иначе свечение гасит слои */
+/* The painted surface: directional strokes over the whole frame. Without
+   it the gradients read as vector art. */
+.scene__layer--brush {
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+
+.scene__layer--glow {
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  filter: sepia(0.55) saturate(1.5) hue-rotate(-12deg) brightness(1.06);
+}
+
+/* глубина = скорость сдвига при скролле */
+[data-depth="0.02"] { --shift: 6px; }
+[data-depth="0.06"] { --shift: 18px; }
+[data-depth="0.12"] { --shift: 34px; }
+[data-depth="0.20"] { --shift: 56px; }
+[data-depth="0.30"] { --shift: 84px; }
+[data-depth="0.46"] { --shift: 128px; }
+[data-depth="0.66"] { --shift: 184px; }
+[data-depth="0.90"] { --shift: 250px; }
+
+/* ---------- типографика ---------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.lead {
+  /* субтитры референса: антиква курсив, тёплый белый, без обводки */
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(19px, 2.4vw, 27px);
+  line-height: 1.46;
+  color: #f5f0e8;
+  max-width: 33ch;
+  margin: 0;
+  text-shadow: 0 1px 26px rgba(0, 0, 0, 0.5);
+}
+
+.tracked {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+h1 {
+  /* антиква с широким трекингом — как заголовок «ВЕСНА» в референсе */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 6.4vw, 84px);
+  line-height: 1.06;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin: 0 0 0.12em;
+  color: #f5f0e8;
+  text-shadow: 0 2px 46px rgba(0, 0, 0, 0.62);
+}
+
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.12;
+  margin: 0 0 0.4em;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 21px;
+  margin: 0 0 0.35em;
+}
+
+p { margin: 0 0 1em; max-width: var(--measure); }
+
+a { color: var(--warm); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--warm);
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  background: var(--line);
+  margin: 0;
+}
+
+/* ---------- раскладка ------------------------------------------------------ */
+
+.wrap {
+  position: relative;
+  z-index: 10;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--gutter) clamp(48px, 9vh, 96px);
+}
+
+/* Title-safe scrim: the copy sits on its own darkness, like a film frame.
+   It has to cover the WHOLE frame — the .hero element is a 1180px wrap, and
+   a gradient clipped to it ends in a hard vertical seam down the picture.
+   The scrim is a separate full-bleed layer between the artwork and the copy. */
+.scene--scrim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* The scrim exists for the copy, not for the picture. It used to reach
+     86% of the frame and swallowed every lit window in the city; now it
+     fades out by 62%, and the copy carries its own local backdrop. */
+  background: radial-gradient(78% 92% at 2% 100%,
+    rgba(4, 7, 16, 0.90) 0%,
+    rgba(4, 7, 16, 0.72) 24%,
+    rgba(4, 7, 16, 0.40) 46%,
+    rgba(4, 7, 16, 0.12) 72%,
+    rgba(4, 7, 16, 0) 100%);
+}
+
+.hero__body { max-width: 780px; }
+
+/* A local backdrop for the copy only: the scene keeps its light, the text
+   keeps its contrast. */
+.hero__copy {
+  position: relative;
+  isolation: isolate;
+}
+.hero__copy::before {
+  content: "";
+  position: absolute;
+  inset: -6% -4% -4% -8%;
+  z-index: -1;
+  pointer-events: none;
+  /* Tight around the copy: a wide backdrop dimmed half the city. */
+  background: radial-gradient(58% 64% at 26% 58%,
+    rgba(4, 7, 16, 0.74) 0%,
+    rgba(4, 7, 16, 0.44) 46%,
+    rgba(4, 7, 16, 0.14) 76%,
+    rgba(4, 7, 16, 0) 100%);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  /* A thin 12.5px mono glyph does not reach the full colour of its CSS
+     value: the rendered core measured 4.32:1 against the dark water, under
+     the 4.5:1 floor. Brighter and slightly heavier fixes the rendered
+     contrast, not just the declared one. */
+  color: #c3d0e2;
+  font-weight: 500;
+}
+
+section { padding: clamp(72px, 12vh, 140px) 0; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 26px);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  background: linear-gradient(160deg, rgba(20, 28, 48, 0.72), rgba(9, 13, 24, 0.58));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  backdrop-filter: blur(9px) saturate(1.1);
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              border-color 420ms ease, box-shadow 420ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 214, 160, 0.34);
+  box-shadow: 0 18px 50px -22px rgba(0, 0, 0, 0.85),
+              0 0 0 1px rgba(255, 214, 160, 0.08);
+}
+
+.card__index {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+.card p {
+  font-size: 15px;
+  color: var(--ink-dim);
+  max-width: 46ch;
+  /* no line-clamp: truncating real copy is a defect, not a layout */
+  margin-bottom: 18px;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+}
+
+.metrics b { color: var(--warm); font-weight: 500; }
+
+.facts {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.facts div {
+  background: var(--night-2);
+  padding: 18px 20px;
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 6px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+.services { list-style: none; margin: 0; padding: 0; }
+
+.services li {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.services li:last-child { border-bottom: 1px solid var(--line); }
+
+.services .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--warm-deep);
+  letter-spacing: 0.12em;
+}
+
+.services p { color: var(--ink-dim); font-size: 15px; margin: 0; max-width: 68ch; }
+
+.stack-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.stack-grid section { padding: 22px; background: var(--night-2); }
+
+.stack-grid h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+}
+
+.stack-grid ul { list-style: none; margin: 0; padding: 0; }
+
+.stack-grid li {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 5px 0;
+  color: var(--ink);
+}
+
+footer {
+  padding: clamp(48px, 8vh, 90px) 0;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent, rgba(3, 6, 14, 0.85));
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* ---------- появление при скролле ----------------------------------------- */
+
+.reveal {
+  transition: opacity 760ms cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 760ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- доступность --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grain { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .card { transition: none; }
+  .scene__layer { transform: none !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+/* ---------- мобильный ------------------------------------------------------ */
+
+@media (max-width: 720px) {
+  :root { --gutter: 24px; }
+
+  .hero {
+    align-items: flex-end;
+    padding-bottom: clamp(40px, 7vh, 64px);
+  }
+
+  .scene--scrim::before {
+    background: radial-gradient(130% 95% at 2% 100%,
+      rgba(4, 7, 16, 0.96) 0%,
+      rgba(4, 7, 16, 0.9) 32%,
+      rgba(4, 7, 16, 0.68) 56%,
+      rgba(4, 7, 16, 0.34) 76%,
+      rgba(4, 7, 16, 0) 92%);
+  }
+
+  /* the name must not touch the right edge */
+  h1 {
+    font-size: clamp(29px, 8.4vw, 40px);
+    letter-spacing: 0.09em;
+    margin-bottom: 0.18em;
+  }
+
+  /* the lead is long technical text: upright on a small screen, italic kept
+     for the first line only */
+  .lead {
+    font-style: normal;
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 30ch;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    line-height: 1.7;
+    max-width: 26ch;
+  }
+
+  .hero__meta {
+    font-size: 11px;
+    gap: 4px 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .hero__meta span { max-width: 100%; overflow-wrap: anywhere; }
+
+  /* keep the sun and the poles out of the copy column on a narrow screen */
+  .scene__layer { background-position: 68% center; }
+
+  .services li { grid-template-columns: 1fr; gap: 4px; }
+  .card { padding: 20px 18px; }
+  section { padding: clamp(56px, 9vh, 96px) 0; }
+}

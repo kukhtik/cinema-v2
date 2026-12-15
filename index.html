@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<meta name="description" content="">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="lens" aria-hidden="true"></div>
+
+<!-- ============ сцена 1: сумерки, порт ============ -->
+<header class="scene scene--scrim" id="hero">
+  <div class="scene__layer" data-depth="0.02" data-shift="0" style="background-image:url('assets/sky.webp')"></div>
+  <div class="scene__layer" data-depth="0.015" data-shift="0" style="background-image:url('assets/stars.webp')"></div>
+  <div class="scene__layer" data-depth="0.06" data-shift="40" style="background-image:url('assets/clouds.webp')"></div>
+  <!-- The distant ridge sits BEHIND the city. In front of it it was an
+       opaque wall that swallowed every lit window in the midground. -->
+  <div class="scene__layer" data-depth="0.10" data-shift="70" style="background-image:url('assets/hills.webp')"></div>
+  <div class="scene__layer" data-depth="0.13" data-shift="95" style="background-image:url('assets/city0.webp')"></div>
+  <div class="scene__layer" data-depth="0.18" data-shift="130" style="background-image:url('assets/city1.webp')"></div>
+  <div class="scene__layer" data-depth="0.24" data-shift="175" style="background-image:url('assets/city2.webp')"></div>
+  <div class="scene__layer" data-depth="0.12" data-shift="90" style="background-image:url('assets/masts.webp')"></div>
+  <div class="scene__layer" data-depth="0.27" data-shift="190" style="background-image:url('assets/harbour.webp')"></div>
+  <div class="scene__layer" data-depth="0.33" data-shift="240" style="background-image:url('assets/city3.webp')"></div>
+  <div class="scene__layer scene__layer--bloom" data-depth="0.22" data-shift="150" style="background-image:url('assets/bloom.webp')"></div>
+  <div class="scene__layer" data-depth="0.36" data-shift="260" style="background-image:url('assets/haze.webp')"></div>
+  <div class="scene__layer" data-depth="0.28" data-shift="200" style="background-image:url('assets/mist.webp')"></div>
+  <div class="scene__layer" data-depth="0.46" data-shift="320" style="background-image:url('assets/water.webp')"></div>
+  <div class="scene__layer scene__layer--brush" data-depth="0.03" data-shift="0" style="background-image:url('assets/brush.webp')"></div>
+  <div class="scene__layer scene__layer--glow" data-depth="0.03" data-shift="0" style="background-image:url('assets/glow.webp')"></div>
+  <div class="scene__layer" data-depth="0.66" data-shift="460" style="background-image:url('assets/poles.webp')"></div>
+  <div class="scene__layer" data-depth="0.90" data-shift="620" style="background-image:url('assets/trees.webp')"></div>
+  <div class="scene__layer" data-depth="0.95" data-shift="700" style="background-image:url('assets/roof.webp')"></div>
+
+  <div class="hero wrap" aria-hidden="false">
+    <div class="hero__copy">
+    <div class="hero__body">
+      <p class="eyebrow">Python / AI-инженер · Могилёв, Беларусь · удалённо</p>
+      <h1>Максим Кухто</h1>
+      <p class="lead">Строю системы, которые работают без интернета: офлайн-RAG по документации, агентные контуры с машинной приёмкой, численная калибровка и CAD/GIS. Каждое число — из измеренного прогона.</p>
+      <div class="hero__meta">
+        <span>maxkukhto@gmail.com</span>
+        <span>github.com/kukhtik</span>
+        <span></span>
+      </div>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ факты ============ -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="tracked">Факты</h2>
+      <p class="eyebrow">проверено</p>
+    </div>
+    <dl class="facts">
+
+    </dl>
+  </div>
+</section>
+
+<!-- ============ проекты ============ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="tracked">Проекты</h2>
+      <p class="eyebrow">14 измеренных прогонов</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Codebot</h3>
+        <p>Telegram-бот на Java 21 без зависимостей (63 класса, ~10,9k строк, обычный `javac` — без Maven/Gradle): мост к локальному серверу кодинг-агента по JSON-RPC/WebSocket — живые состояния хода, аппрувы, переключение/импорт/архив сессий, вложения, срочный steering; режим, где каждый пользователь подключает свою машину.</p>
+        <div class="metrics"><span title="исходников компилируется: 63"><b>63</b> исходников компилируется</span><span title="строк кода: ~10 900"><b>~10 900</b> строк кода</span><span title="зависимостей: 0"><b>0</b> зависимостей</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Engineer Companion</h3>
+        <p>Полностью локальный гибридный поиск с проверяемыми ссылками на источник: документ, страница, область чертежа. Работает на CPU.</p>
+        <div class="metrics"><span title="качество каталога фактов: 96/100 grounded-qa-100-v1"><b>96/100</b> качество каталога фактов</span><span title="латентность p50: 130 мс"><b>130 мс</b> латентность p50</span><span title="латентность p95: 1 193 мс"><b>1 193 мс</b> латентность p95</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>GeoConverter</h3>
+        <p>Четырёхстадийный численный конвейер с обратной проверкой: замкнутый маршрут должен сойтись в пределах миллиметров.</p>
+        <div class="metrics"><span title="погрешность замкнутого маршрута: &amp;lt;1 мм"><b>&lt;1 мм</b> погрешность замкнутого маршрута</span><span title="стадий калибровки: 4"><b>4</b> стадий калибровки</span><span title="допуск сходимости: 1e-12"><b>1e-12</b> допуск сходимости</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Hermes Viz</h3>
+        <p>Один экран с тремя фасетами поверх <strong>живых данных</strong>: <strong>OPS</strong> — радиальный «ролодекс» живой команды (статус, модель, текущий инструмент, активность); <strong>PIPELINE</strong> — доска задач с зависимостями, прогонами и блокировками; <strong>KNOWLEDGE</strong> — граф репозитория (2 292 узла, 839 рёбер) с потоком ретривала.</p>
+        <div class="metrics"><span title="агентов в ферме: 21"><b>21</b> агентов в ферме</span><span title="моделей: 9"><b>9</b> моделей</span><span title="узлов графа: 2 292"><b>2 292</b> узлов графа</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Neuro Property Trade</h3>
+        <p>Самостоятельная игра на Godot 4 с детерминированным движком правил: seeded RNG течёт через один класс, каждое действие идёт через append-only лог событий (полный replay), а ИИ-места (Neuro / Evil Neuro / человек) отправляют <strong>интенты</strong> — движок их валидирует и исполняет; ИИ не может испортить состояние. Оригинальный се</p>
+        <div class="metrics"><span title="тестов движка: 161"><b>161</b> тестов движка</span><span title="спецификаций e2e: 89"><b>89</b> спецификаций e2e</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>PenaPivo / BeerLog</h3>
+        <p>Живой Telegram-продукт: пивной журнал дегустаций с записями, статистикой, карточками профиля и рейтингами.</p>
+        <div class="metrics"><span title="покрытие ветвей: ≥84% coverage-gate"><b>≥84%</b> покрытие ветвей</span><span title="маршрутов API: 123"><b>123</b> маршрутов API</span><span title="миграций SQL: 14"><b>14</b> миграций SQL</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Разгон Квиз</h3>
+        <p>Состоянием и счётом владеет один сервер. Зал открывается по ссылке с токеном (обычный адрес игры не даёт права управлять показом), один клик разблокирует `AudioContext` браузера, а ведущий листает вопросы с клавиши, пока «фитиль времени» каждого вопроса отсчитывается сам. Поскольку зал отвечает <strong>на бумаге</strong>, а печатае</p>
+        <div class="metrics"><span title="тестов backend: 320"><b>320</b> тестов backend</span><span title="тестов frontend: 161"><b>161</b> тестов frontend</span><span title="e2e-спеков: 89"><b>89</b> e2e-спеков</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Статические сайты</h3>
+        <p>Два сайта вручную — HTML, CSS, немного SVG и JS, <strong>ни одного фреймворка и ни одной сторонней библиотеки</strong>. Сделаны в двух разных визуальных языках, чтобы показать диапазон, а не один приём дважды: «Сократилин» — концепт «инженерный чертёж» (миллиметровка, боковой реестр, лента кейсов на sticky), «Слава Швед» — 6 страни</p>
+        <div class="metrics"><span title="сторонних библиотек: 0"><b>0</b> сторонних библиотек</span><span title="горизонтальный скролл: 0 px"><b>0 px</b> горизонтальный скролл</span><span title="битых картинок: 0"><b>0</b> битых картинок</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Storybeam</h3>
+        <p>Активный форк [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo), перестроенный в платформу: React-фронтенд поверх REST API, длинные форматы, контроль затрат, комплаенс.</p>
+        <div class="metrics"><span title="коммитов: 56"><b>56</b> коммитов</span><span title="строк добавлено: +14 955"><b>+14 955</b> строк добавлено</span><span title="строк удалено: −6 559"><b>−6 559</b> строк удалено</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Streaming stateful prediction</h3>
+        <p>Stateful-рекуррентная модель (GRU, пошаговый экспорт в ONNX) со строгим контрактом состояния: инференс по одной строке, hidden state переносится между вызовами. Ключевое — <strong>метрико-выровненный лосс</strong>: реализация официального блочного агрегата на torch, побитово сверенная со скорером, и корреляция, накапливаемая по все</p>
+        <div class="metrics"><span title="ускорение инференса: 1.38×"><b>1.38×</b> ускорение инференса</span><span title="горизонт корреляции: 4–5×"><b>4–5×</b> горизонт корреляции</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Swarm</h3>
+        <p>Изоляция ролей: планировщик декомпозирует задачу в проверяемые шаги, исполнитель делает работу, верификатор открывается с чистым контекстом и судит исполнение — pytest, линтер, dry-run — а не слова агента.</p>
+        <div class="metrics"><span title="проверок зелёные: 11/11"><b>11/11</b> проверок зелёные</span><span title="ходов: 4"><b>4</b> ходов</span><span title="референсный прогон: 21 с"><b>21 с</b> референсный прогон</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>Торговый исследовательский стенд</h3>
+        <p>Исследовательский стенд, а не сигнальный бот: walk-forward бэктесты с комиссиями, слиппеджем и фандингом; явные проверки look-ahead bias (сдвиг сигналов на бар); CPCV-консистентность (combinatorial purged CV); риск-контроль (сайзинг, circuit breaker, kill-switch). Paper-режим работает без ключей.</p>
+        <div class="metrics"><span title="стратегий в свипе: 33"><b>33</b> стратегий в свипе</span><span title="PF на 4h: 1.44"><b>1.44</b> PF на 4h</span><span title="сделок: 2 526"><b>2 526</b> сделок</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>VETKA_DWG</h3>
+        <p>Фото абриса → распознавание маркеров и текста → топографический DXF/DWG. <strong>4 часа ручного черчения → 15 минут.</strong> В продакшене у геодезических компаний (Беларусь).</p>
+        <div class="metrics"><span title="время ручного черчения: 4 ч → 15 мин"><b>4 ч → 15 мин</b> время ручного черчения</span><span title="блоков ГУГК в библиотеке: 444/444"><b>444/444</b> блоков ГУГК в библиотеке</span><span title="осей точности: 5"><b>5</b> осей точности</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card__index"></div>
+        <h3>VTuber Rigger</h3>
+        <p>Два пути, полностью локально (без платных API): <strong>Path A</strong> — 3D-модель (GLB/GLTF/VRM/OBJ) → VRM 1.0; <strong>Path B</strong> — скриншоты спереди/сбоку/сзади → VRM 1.0. Сегментация тела на K-Means + кривизне, предиктор 53-костного VRM-скелета, скин-веса RBF + Laplacian, 17 выражений, spring-bones для волос/одежды, QA-гейты headless-</p>
+        <div class="metrics"><span title="узлов в скелете: 54"><b>54</b> узлов в скелете</span><span title="мешей: 1"><b>1</b> мешей</span><span title="выражений: 17"><b>17</b> выражений</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============ услуги ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="tracked">Что делаю</h2>
+      <p class="eyebrow">услуги</p>
+    </div>
+    <ul class="services">
+
+    </ul>
+  </div>
+</section>
+
+<!-- ============ стек ============ -->
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="tracked">Стек</h2>
+      <p class="eyebrow">инструменты</p>
+    </div>
+    <div class="stack-grid">
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ подход ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="tracked">Подход</h2>
+      <p class="eyebrow">принципы</p>
+    </div>
+    <div class="grid">
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="eyebrow">Максим Кухто · Python / AI-инженер</p>
+      <p style="margin:8px 0 0"><a href="mailto:maxkukhto@gmail.com">maxkukhto@gmail.com</a></p>
+    </div>
+    <div style="text-align:right">
+      <p class="eyebrow">ссылки</p>
+      <p style="margin:8px 0 0"><a href="https://github.com/kukhtik">github.com/kukhtik</a></p>
+      <p style="margin:4px 0 0"><a href="https://www.linkedin.com/in/max-kukhto-517091337/">linkedin.com/in/max-kukhto</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
